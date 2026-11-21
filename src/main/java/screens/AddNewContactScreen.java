@@ -34,6 +34,15 @@ public class AddNewContactScreen extends BaseScreen{
         inputDesc.sendKeys(contact.getDescription());
     }
 
+    public void typeContactFormWithLogger(Contact contact) {
+        type(inputName, contact.getName());
+        type(inputLastName, contact.getLastName());
+        type(inputEmail, contact.getEmail());
+        type(inputPhone, contact.getPhone());
+        type(inputAddress, contact.getAddress());
+        type(inputDesc, contact.getDescription());
+    }
+
     public void clickBtnCreate(){
         createBtn.click();
     }
