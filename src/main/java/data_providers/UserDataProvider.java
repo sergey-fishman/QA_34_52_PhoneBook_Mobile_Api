@@ -11,7 +11,7 @@ import java.util.Iterator;
 import java.util.List;
 
 public class UserDataProvider {
-    private static final String DATA_DIR = "src/test/resources/test_data/";
+    private static final String DATA_DIR = "src/test/resources/test_data/user/";
 
     @DataProvider
     public Iterator<User> dataProviderPositive() {

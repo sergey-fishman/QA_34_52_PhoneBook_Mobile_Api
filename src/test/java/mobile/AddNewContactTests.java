@@ -1,5 +1,6 @@
 package mobile;
 
+import data_providers.ContactDataProvider;
 import dto.Contact;
 import dto.User;
 import org.testng.Assert;
@@ -53,15 +54,40 @@ public class AddNewContactTests extends TestBase {
     public void addNewContactWithDuplicateEmailNegativeTest() {
         SoftAssert softAssert = new SoftAssert();
         contact = positiveContact();
+        String email = contact.getEmail();
         addNewContactScreen.typeContactFormWithLogger(contact);
-        System.out.println(contact.getEmail());
+        System.out.println(email);
         addNewContactScreen.clickBtnCreate();
         softAssert.assertTrue(contactsScreen.validateWidgetAddContactText
                 ("Contact was added!"), "Has widget text Contact was added!");
-        // another contact with same data
+        // another contact with same email
         contactsScreen.clickAddContactBtn();
+        contact = positiveContact();
+        contact.setEmail(email);
         addNewContactScreen.typeContactFormWithLogger(contact);
-        System.out.println(contact.getEmail());
+        System.out.println(email);
+        addNewContactScreen.clickBtnCreate();
+        softAssert.assertFalse(contactsScreen.validateWidgetAddContactText
+                ("Contact was added!"), "Has widget text Contact was added!");
+        softAssert.assertAll();
+    }
+
+    @Test
+    public void addNewContactWithDuplicateNumberNegativeTest() {
+        SoftAssert softAssert = new SoftAssert();
+        contact = positiveContact();
+        String phoneNumber = contact.getPhone();
+        addNewContactScreen.typeContactFormWithLogger(contact);
+        System.out.println(phoneNumber);
+        addNewContactScreen.clickBtnCreate();
+        softAssert.assertTrue(contactsScreen.validateWidgetAddContactText
+                ("Contact was added!"), "Has widget text Contact was added!");
+        // another contact with same phone
+        contactsScreen.clickAddContactBtn();
+        contact = positiveContact();
+        contact.setPhone(phoneNumber);
+        addNewContactScreen.typeContactFormWithLogger(contact);
+        System.out.println(phoneNumber);
         addNewContactScreen.clickBtnCreate();
         softAssert.assertFalse(contactsScreen.validateWidgetAddContactText
                 ("Contact was added!"), "Has widget text Contact was added!");
@@ -117,6 +143,17 @@ public class AddNewContactTests extends TestBase {
         addNewContactScreen.typeContactForm(contact);
         addNewContactScreen.clickBtnCreate();
         Assert.assertTrue(new DialogScreen(driver).validateTextAlertMessage
-                        ("{address=must not be blank}"), "Alert message is '{address=must not be blank}'");
+                        ("{address=must not be blank}"),
+                "Alert message is '{address=must not be blank}'");
+    }
+
+    @Test(dataProvider = "dataProviderWrongEmail", dataProviderClass = ContactDataProvider.class)
+    public void addNewContactWrongEmailFormatNegativeTest(Contact contact) {
+        System.out.println(contact.getEmail());
+        addNewContactScreen.typeContactForm(contact);
+        addNewContactScreen.clickBtnCreate();
+        Assert.assertTrue(new DialogScreen(driver).validateTextAlertMessage
+                        ("{email=must be a well-formed email address}"),
+                "Alert text is {email=must be a well-formed email address}");
     }
 }
